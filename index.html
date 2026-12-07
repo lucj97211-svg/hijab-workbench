@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>头巾 B2B 控制工作台</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#16a34a;--gl:#ecfdf5;--gb:#bbf7d0;--bd:#e5e7eb;--mu:#6b7280;--r:#dc2626;--rl:#fef2f2;--y:#d97706;--yl:#fffbeb;--b:#2563eb;--bl:#eff6ff;--p:#7c3aed;--pl:#f5f3ff}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:#f4f6f9;color:#111827;font-size:14px;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.side{position:fixed;left:0;top:0;bottom:0;width:276px;background:#fff;border-right:1px solid var(--bd);display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;gap:12px;align-items:center;padding:18px 16px;border-bottom:1px solid var(--bd)}
+.logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#16a34a,#0d9488);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.brand b{display:block;font-size:15px}.brand small{color:var(--mu);font-size:12px}
+.nav{flex:1;overflow-y:auto;padding:8px 12px}
+.nav h6{font-size:11.5px;color:#9ca3af;margin:14px 6px 6px;font-weight:600;letter-spacing:.06em}
+.ni{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;cursor:pointer;border:1.5px solid transparent;margin-bottom:3px}
+.ni:hover{background:#f9fafb}
+.ni .ix{width:26px;height:26px;border-radius:8px;background:#f3f4f6;color:#4b5563;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.ni b{display:block;font-size:13.5px;font-weight:600}.ni small{color:var(--mu);font-size:11.5px}
+.ni.on{background:var(--gl);border-color:#1e40af}.ni.on b{color:#15803d}.ni.on .ix{background:var(--g);color:#fff}
+.ni .new{font-size:10px;background:#fef3c7;color:#b45309;border-radius:4px;padding:0 5px;margin-left:4px;font-weight:600}
+.sfoot{padding:12px;border-top:1px solid var(--bd);display:flex;gap:8px}
+.btn{border:1px solid var(--bd);background:#fff;border-radius:9px;padding:8px 12px;font-size:13px;color:#374151;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:#f9fafb}.btn.g{background:var(--gl);border-color:var(--gb);color:#15803d}.btn.dk{background:#111827;color:#fff;border-color:#111827}
+.sfoot .btn{flex:1;justify-content:center}
+.main{margin-left:276px;padding:20px 26px 60px;min-height:100vh}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.row>label{font-weight:600;font-size:13.5px;min-width:70px}
+.seg{display:inline-flex;background:#f3f4f6;border:1px solid var(--bd);border-radius:10px;padding:3px;gap:2px}
+.seg span{padding:6px 14px;border-radius:8px;font-size:13px;color:#4b5563;cursor:pointer}
+.seg span.on{background:#fff;color:#111827;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--bd);background:#fff;border-radius:99px;padding:7px 16px;font-size:13px;cursor:pointer}
+.pill.on{background:#111827;color:#fff;border-color:#111827}
+.ptitle{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0 16px}
+.ptitle h1{font-size:21px}.ptitle p{color:var(--mu);font-size:13px;margin-top:2px}
+.demo{background:#eff6ff;border:1px dashed #93c5fd;color:#1e40af;border-radius:10px;padding:8px 14px;font-size:12.5px;margin-bottom:14px}
+.todo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fefce8;border:1px solid #fde68a;border-radius:12px;padding:12px 16px;margin-bottom:16px}
+.todo>b{color:#92400e;margin-right:6px}
+.ti{border-radius:8px;padding:5px 10px;font-size:13px;border:1px solid;cursor:pointer}
+.ti em{font-style:normal;font-size:12px;border-radius:5px;padding:1px 6px;margin-right:6px;font-weight:600}
+.ti.r{background:var(--rl);border-color:#fecaca;color:#b91c1c}.ti.r em{background:#fee2e2}
+.ti.y{background:#fef9c3;border-color:#fde68a;color:#92400e}.ti.y em{background:#fde68a}
+.ti.p{background:var(--pl);border-color:#ddd6fe;color:#6d28d9}.ti.p em{background:#ede9fe}
+.ti.b{background:var(--bl);border-color:#bfdbfe;color:#1d4ed8}.ti.b em{background:#dbeafe}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.split{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:18px 20px}
+.kpi .t{color:#4b5563;font-size:13px}.kpi .v{font-size:27px;font-weight:800;margin:8px 0 2px;letter-spacing:-.5px}
+.kpi .s{color:var(--mu);font-size:13px}.kpi .f{border-top:1px dashed var(--bd);margin-top:12px;padding-top:9px;color:#9ca3af;font-size:12px}
+.kpi.g{background:var(--gl);border-color:var(--gb)}.kpi.r{background:var(--rl);border-color:#fecaca}.kpi.r .t{color:#b91c1c;font-weight:600}
+.kpi.y{background:var(--yl);border-color:#fde68a}
+.up{color:#16a34a;font-weight:600}.dn{color:#dc2626;font-weight:600}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.ch h3{font-size:15.5px}.chip{background:#f3f4f6;color:#6b7280;font-size:12px;padding:4px 10px;border-radius:6px;white-space:nowrap}
+table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
+.tb th{background:#f9fafb;color:#6b7280;font-weight:600;font-size:12.5px;text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.tb td{padding:11px 12px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+.tb tr:hover td{background:#fafafa}
+.tbw{overflow-x:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-g{background:#dcfce7;color:#15803d}.t-r{background:#fee2e2;color:#b91c1c}.t-y{background:#fef3c7;color:#b45309}
+.t-b{background:#dbeafe;color:#1d4ed8}.t-p{background:#ede9fe;color:#6d28d9}.t-gr{background:#f3f4f6;color:#4b5563}
+.bar{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+.lst>div{border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.lst .hd{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin-bottom:6px}
+.lst .im{color:#6b7280;font-size:13px}.lst .fx{background:var(--gl);color:#15803d;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13px}
+.box{border-radius:12px;padding:12px 14px;font-size:13.5px}.box.r{background:var(--rl);border:1px solid #fecaca}.box.g{background:var(--gl);border:1px solid var(--gb)}
+.box b{display:block;margin-bottom:4px}
+.kw{display:grid;grid-template-columns:300px 1fr;gap:16px}
+.kwi{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--bd);border-radius:10px;padding:9px 12px;margin-bottom:8px;cursor:pointer;background:#f9fafb}
+.kwi.on{background:var(--gl);border-color:#86efac}.kwi b{font-size:13.5px}.kwi small{display:block;color:var(--mu);font-size:12px}
+.rk{background:#fff;border:1px solid var(--bd);border-radius:99px;padding:2px 10px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.kwi.on .rk{background:#dcfce7;border-color:#86efac;color:#15803d}
+.big{font-size:24px;font-weight:800;color:var(--g)}
+.chs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.chn{border:1.5px solid;border-radius:12px;padding:10px 16px;display:flex;gap:12px;align-items:center;cursor:pointer;font-weight:600;font-size:13.5px;background:#fff}
+.chn em{font-style:normal;border-radius:6px;padding:1px 8px;font-size:12.5px}
+.hint{border-left:4px solid var(--g);background:var(--gl);padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:12px;font-size:13.5px}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nd{border-radius:10px;padding:8px 10px;font-size:12.5px;border:1px solid var(--bd)}
+.nd b{display:block;font-size:13px}.nd.past{background:#f3f4f6;color:#9ca3af}.nd.hot{background:var(--rl);border-color:#fecaca;color:#b91c1c}.nd.near{background:var(--yl);border-color:#fde68a;color:#92400e}.nd.fut{background:var(--gl);border-color:var(--gb);color:#15803d}
+.fest{border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px;background:#fff}
+.fest .fh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cd{font-size:22px;font-weight:800;color:var(--g)}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw div{border:1px solid var(--bd);border-radius:10px;overflow:hidden;font-size:12.5px}
+.sw i{display:block;height:42px}.sw p{padding:6px 8px}
+.mx td,.mx th{text-align:center}.mx td:first-child{text-align:left;font-weight:600;white-space:nowrap}
+.mx .lo{background:#fee2e2;color:#b91c1c;font-weight:700}.mx .zr{background:#f3f4f6;color:#9ca3af}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.15);vertical-align:middle}
+.steps{display:flex;gap:3px}.steps i{flex:1;height:8px;border-radius:3px;background:#e5e7eb}.steps i.d{background:#16a34a}.steps i.c{background:#f59e0b}
+.cc{border:1px solid var(--bd);border-radius:14px;padding:16px;background:#fff}
+.cc h4{font-size:16px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cc dl{display:grid;grid-template-columns:72px 1fr;gap:5px 8px;font-size:13px}.cc dt{color:var(--mu)}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px}
+.form label{font-size:12.5px;color:#4b5563;display:block;margin-bottom:3px}
+.form input{width:100%;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-size:14px}
+.form input:focus{outline:2px solid #86efac;border-color:#16a34a}
+.tpl{border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px;position:relative}
+.tpl b{display:block;margin-bottom:6px}.tpl p{white-space:pre-wrap;font-size:13.5px;color:#374151}
+.tpl .btn{position:absolute;right:10px;top:8px;padding:4px 10px;font-size:12px}
+.chk li{list-style:none;padding:7px 0;border-bottom:1px dashed #f1f5f9;font-size:13.5px}
+.chk li:before{content:"\2713";color:#16a34a;font-weight:800;margin-right:8px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+.toast.on{opacity:1}
+.mut{color:var(--mu);font-size:12.5px}
+@media(max-width:1200px){.g4{grid-template-columns:repeat(2,1fr)}.split,.g2,.kw{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><div class="logo">W</div><div><b id="brandName">头巾 B2B 控制台</b><small>智能外贸罗盘 · 数据参谋直连</small></div></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="sfoot">
+    <button class="btn" onclick="document.getElementById('fileIn').click()">导入数据</button>
+    <button class="btn" onclick="exportData()">导出模板</button>
+    <input type="file" id="fileIn" accept=".json" style="display:none" onchange="importData(this)">
+  </div>
+</aside>
+<main class="main" id="view"></main>
+<div class="toast" id="toast"></div>
+<script>
+/* ================== 数据区（示例数据，可通过「导入数据」整体替换） ================== */
+let D = {
+ brand:"头巾 B2B 控制台",
+ stores:["头巾主店","现货副店","双店矩阵大盘"],
+ todo:[["r","P0 紧急","待发货 3 笔（影响履约）"],["y","重点催付","待付款 4 笔（信保大单草稿）"],["p","首响急救","昨日严重超时 TM 2 个"],["b","节庆预警","斋月大货截单剩 {d} 天"]],
+ kpi:[
+  {t:"信保实收 GMV",v:"$12,480",s:"约 ¥8.9 万元",f:"已扣除退款 · 昨日真实入账",c:"g",d:"+18.2%"},
+  {t:"支付订单数",v:"16 笔",s:"客单价 $780",f:"信保交易保障订单",d:"+4"},
+  {t:"去重商机买家数",v:"58 个",s:"TM 咨询 82% + 询盘 18%",f:"去重海外买家主体",d:"+9.4%"},
+  {t:"搜索总曝光量 (T-2)",v:"21,640 次",s:"点击量 236 次",f:"数据参谋截止 T-2 归档",d:"-3.1%"},
+  {t:"全店平均点击率 (T-2)",v:"1.09%",s:"同行优秀 1.85%",f:"数据参谋截止 T-2 归档",d:"-0.12pt"},
+  {t:"客服平均首响时效",v:"96.4 秒",s:"5 分钟回复率 58.6%",f:"官方要求 ≤180 秒",d:"-12 秒"},
+  {t:"访客到商机转化率",v:"11.8%",s:"同行均值 8.5%",f:"商机承接效率",d:"+1.2pt"},
+  {t:"店铺星等级 & 履约",v:"4.9 / 5.0",s:"★★★★ 4 星商家",f:"信保履约保障评分",d:"持平"}
+ ],
+ channels:[["自然搜索 (Search)",312,41.2,31,9.94,"主力渠道","g"],["系统推荐 (Feeds)",188,24.8,17,9.04,"潜力渠道","b"],["询盘/TM 沟通",96,12.7,28,29.17,"高转化","p"],["P4P 付费推广",104,13.7,9,8.65,"付费渠道","y"],["RFQ 报价",21,2.8,6,28.57,"高转化","p"],["社媒/站外",18,2.4,2,11.11,"待开发","gr"],["直接访问/收藏",18,2.4,3,16.67,"老客回流","g"]],
+ funnel:[["1. 全店进店访客 (Visitors)",757,"中东+东南亚占比 63.5%","#16a34a"],["2. 留资/沟通商机 (Leads)",89,"其中索样 21 个","#2563eb"],["3. 下单买家 (Orders)",16,"新客 9 · 老客复购 7","#7c3aed"]],
+ countries:[["沙特阿拉伯",21.4],["印度尼西亚",16.8],["马来西亚",12.1],["阿联酋",9.6],["英国",8.2],["尼日利亚",6.9],["土耳其",5.4],["其他",19.6]],
+ keywords:[
+  {k:"chiffon hijab",c:"雪纺头巾·大盘词",r:6,price:"$0.75-1.20",gap:"主图缺少垂坠动态感，颜色数展示不足（仅 12 色 vs 竞品 48 色）",fix:"主图第 1 张换成 48 色色卡拼图，标题前置「48 Colors」"},
+  {k:"jersey hijab",c:"弹力棉头巾",r:9,price:"$1.10-1.60",gap:"缺少克重和弹力参数，算法判断属性匹配度不足",fix:"补充「180 GSM / 95% Cotton 5% Spandex」属性并上传弹力测试视频"},
+  {k:"instant hijab",c:"即穿头巾·功能词",r:12,price:"$1.80-2.60",gap:"无佩戴步骤图，买家停留短",fix:"详情页加「3 秒佩戴」GIF，主图第 3 张加前后对比"},
+  {k:"modal hijab",c:"莫代尔·高溢价",r:7,price:"$1.60-2.30",gap:"未体现莫代尔吸湿凉感卖点",fix:"标题加入「Breathable Cooling」，补充面料成分证书"},
+  {k:"crinkle hijab",c:"褶皱头巾·趋势词",r:15,price:"$0.90-1.40",gap:"新品权重低，近 30 天无成交",fix:"开测款包 5 件起订，投 P4P 精准词 14 天"},
+  {k:"satin hijab",c:"缎面·节庆款",r:8,price:"$1.20-1.90",gap:"缺节庆场景图",fix:"增加开斋节礼盒场景图，打「Eid Gift」标签"},
+  {k:"hijab underscarf",c:"内帽·连带购买",r:5,price:"$0.45-0.80",gap:"排名稳定，转化率高于同行",fix:"与雪纺头巾做组合套装，提高客单价"},
+  {k:"muslim scarf wholesale",c:"批发词·大盘",r:11,price:"$0.70-1.30",gap:"MOQ 300 偏高，竞品 50 起",fix:"新增 50 件混色阶梯价"},
+  {k:"prayer dress",c:"祈祷服·斋月爆款",r:14,price:"$4.50-7.80",gap:"斋月前竞品集中上新，坑位被挤",fix:"斋月前 60 天提前加投顶展"},
+  {k:"sport hijab",c:"运动头巾·蓝海",r:4,price:"$1.30-2.00",gap:"竞争少，排名领先",fix:"扩充颜色和儿童尺码，抢先占位"}
+ ],
+ rivals:[
+  ["NO.1","P4P 顶展广告","Yiwu Hijab Trading Co., Ltd.","Wholesale 48 Colors Premium Chiffon Hijab","$0.68 - $0.95","100 pcs","P4P 付费占位","y"],
+  ["NO.2","自然排位 (行业标杆)","Zhejiang Muslim Scarf Co., Ltd.","Hot Sale Soft Chiffon Hijab Malaysia Style","$0.55 - $0.82","50 pcs","自然权重垄断","g"],
+  ["NO.3","自然排位","Yiwu Lanyu Garment Co., Ltd.","Plain Bubble Chiffon Scarf Women Hijab","$0.72 - $1.05","10 pcs","低 MOQ 抢小单","b"],
+  ["NO.4","P4P 普通推广","Shaoxing Textile Co., Ltd.","Premium Chiffon Hijab Shawl with Gift Box","$1.20 - $1.60","120 pcs","P4P 付费占位","y"],
+  ["NO.5","自然排位","Guangzhou Hijab Factory","Custom Logo Chiffon Hijab OEM","$0.80 - $1.10","200 pcs","定制差异化","p"]
+ ],
+ channelsProd:[
+  {n:"补传证书秒升优品",c:"g",items:[["1600012345678","Premium Chiffon Hijab 48 Colors","$0.75-1.20 / 100 pcs","访客 148 · 买家 6","未投","仅差服务力认证","上传 OEKO-TEX 100 证书"],["1600012345679","Jersey Cotton Hijab Stretchy","$1.10-1.60 / 50 pcs","访客 96 · 买家 4","未投","仅差服务力认证","开通 TA Plus 无忧退货"],["1600012345680","Modal Hijab Breathable","$1.60-2.30 / 50 pcs","访客 72 · 买家 3","未投","仅差服务力认证","上传面料成分检测报告"]]},
+  {n:"纠正类目属性升优",c:"b",items:[["1600012345681","Crinkle Crepe Hijab Scarf","$0.90-1.40 / 100 pcs","访客 41 · 买家 1","未投","类目挂错（挂在 Scarves）","迁移至 Islamic Clothing > Hijab"],["1600012345682","Kids Instant Hijab","$1.20-1.80 / 50 pcs","访客 38 · 买家 1","未投","属性缺年龄段/尺码","补充 Age Group、Size 属性"]]},
+  {n:"降门槛冲刺爆品",c:"y",items:[["1600012345683","Satin Silk Hijab Eid Gift","$1.20-1.90 / 300 pcs","访客 120 · 买家 0","在投","MOQ 过高，访客不转化","新增 10 件测款价 + 混色"],["1600012345684","Prayer Dress One Piece","$4.50-7.80 / 200 pcs","访客 88 · 买家 1","在投","阶梯价不清晰","改 20/100/500 三档阶梯"]]},
+  {n:"广告止血与预算调优",c:"r",items:[["1600012345685","Printed Floral Hijab","$0.95-1.30 / 100 pcs","点击 210 · 询盘 0","在投","花费 $86 零询盘","暂停推广，换图后再测"],["1600012345686","Lace Underscarf Cap","$0.50-0.85 / 200 pcs","点击 96 · 询盘 1","在投","单询盘成本 $42","降出价 30%，只保留精准词"]]},
+  {n:"核心爆品橱窗与加推",c:"p",items:[["1600012345687","Sport Hijab Pull On","$1.30-2.00 / 50 pcs","访客 260 · 买家 11","在投","转化率 4.2% 高于同行","放入橱窗 + 加顶展"],["1600012345688","Hijab Underscarf Tube","$0.45-0.80 / 100 pcs","访客 198 · 买家 9","未投","自然流量爆发","放入橱窗 + 开全站推"]]}
+ ],
+ team:{kpi:[["全员 5 分钟首响达标率","58.6%","平均首响时效 96.4 秒","官方达标线 ≥80% · 考核红线 ≤180 秒","g"],["团队商机承接总量","89 个","人均接待 11.1 个/人","全员 8 人总接待商机量",""],["超时/丢单高危告警","2 笔","昨日夜间严重超时 2 单","严重超时会话，请主管督导","r"],["团队质检综合均分","78.4 分","B+ 稳健提升","100 分制 · 综合服务与成单力",""]],
+  tiers:[["S 级 标杆引领 (≥85 分)",2,"#16a34a",["Curry","Beryl"]],["A 级 达标稳健 (70~84 分)",3,"#2563eb",["Peri","Fleix","Julie"]],["B 级 待督导跟进 (60~69 分)",2,"#d97706",["Susin","新人A"]],["C 级 需重点辅导 (<60 分)",1,"#dc2626",["新人B"]]],
+  loss:[["跨时区夜间留言未能在晨间 5 分钟内首响","45%","r","高意向中东买家流失","早 08:30 集中处理夜间未读留言，配置 AI 自动接待"],["5~10 件小单买家态度生硬，缺乏混色/测款阶梯承接","32%","y","小 B 客户流失","推行《小单转定制标准话术》，引导 10 件混色测款"],["信保大单起草后跟进脱节，催付节奏迟缓","23%","p","高价订单转化受阻","起草后 2h/24h/72h 三段催付 SOP"]],
+  rank:[["Curry","业务一组组长",92,"88%","64 秒",18,"$5,120"],["Beryl","业务三组组长",87,"81%","72 秒",15,"$3,860"],["Peri","业务一组",80,"66%","98 秒",12,"$1,420"],["Fleix","样品专员",76,"61%","110 秒",9,"$820"],["Julie","业务三组",72,"57%","121 秒",11,"$640"],["Susin","业务三组",66,"49%","148 秒",10,"$410"]]},
+ festivals:[
+  {n:"斋月 Ramadan",d:"2027-02-08",hot:"祈祷服、雪纺头巾、缎面头巾、礼盒套装",note:"全年最大备货季，中东/东南亚批发商提前 3~4 个月下单"},
+  {n:"开斋节 Eid al-Fitr",d:"2027-03-10",hot:"缎面、印花、礼盒装、亲子款、儿童头巾",note:"节日礼品需求，重视包装与色系搭配"},
+  {n:"宰牲节 Eid al-Adha",d:"2027-05-17",hot:"高端缎面、刺绣、珍珠装饰头巾",note:"沙特、阿联酋、土耳其需求集中"},
+  {n:"伊斯兰新年 Hijri New Year",d:"2027-06-06",hot:"基础款补货",note:"节点较小，适合清库存促销"},
+  {n:"开学季 Back to School",d:"2027-08-01",hot:"学生白色/黑色头巾、校服头巾、即穿款",note:"马来西亚、印尼、英国学校需求"},
+  {n:"冬季 Winter",d:"2027-10-15",hot:"厚 jersey、羊毛混纺、针织头巾",note:"欧美、土耳其市场"},
+  {n:"斋月 Ramadan 2028",d:"2028-01-28",hot:"同上一年斋月",note:"每年提前约 10~11 天"}
+ ],
+ trends:{cats:[["雪纺 Chiffon",32,"+4%"],["弹力棉 Jersey",18,"+9%"],["莫代尔 Modal",12,"+21%"],["褶皱 Crinkle",9,"+35%"],["即穿 Instant",8,"+18%"],["内帽 Underscarf",7,"+6%"],["缎面 Satin",6,"-5%"],["运动 Sport",5,"+42%"],["祈祷服 Prayer Dress",3,"+12%"]],
+  colors:[["#000000","Black 黑",14],["#f5f0e6","Ivory 象牙白",9],["#c8ad8d","Nude 裸色",8],["#8b6f5a","Mocha 摩卡",7],["#9caf88","Sage 鼠尾草绿",6],["#b9a6c9","Lilac 丁香紫",5],["#1f3a5f","Navy 藏青",5],["#d8a7a7","Dusty Pink 脏粉",5]],
+  words:[["crinkle hijab","+128%","飙升"],["modal hijab","+64%","上升"],["sport hijab","+52%","上升"],["eid gift box hijab","+210%","季节"],["kids hijab","+33%","上升"],["printed hijab","-18%","下降"]],
+  blue:[["运动头巾 Sport Hijab","需求增速 42%，前排竞品仅 6 家","高"],["儿童即穿头巾","家长复购高，竞品图片质量差","高"],["医护/工作头巾","欧美医院、航空需求，定制空间大","中"],["头巾礼盒套装","节庆客单价提升 2~3 倍","中"]]},
+ markets:[
+  {n:"沙特 / 阿联酋",f:"🇸🇦",share:"31%",style:"长方巾、缎面、雪纺、黑色 abaya 配套",color:"黑、深灰、裸色",price:"$1.0-2.5",moq:"300-1000",buyer:"批发商、品牌商",lang:"阿拉伯语 / 英语",ship:"海运 25 天 / 空运 7 天",tip:"重视面料质感与包装，大单多"},
+  {n:"印度尼西亚",f:"🇮🇩",share:"17%",style:"方巾 115×115、即穿 bergo、印花",color:"大地色、粉嫩色",price:"$0.5-1.2",moq:"500-3000",buyer:"批发商、Shopee 卖家",lang:"印尼语 / 英语",ship:"海运 12 天",tip:"价格敏感，量大，喜欢新款快反"},
+  {n:"马来西亚",f:"🇲🇾",share:"12%",style:"tudung bawal 方巾、即穿、内帽",color:"莫兰迪色、粉色系",price:"$0.6-1.5",moq:"200-1000",buyer:"电商卖家、品牌商",lang:"马来语 / 英语",ship:"海运 10 天",tip:"品牌意识强，需要定制吊牌和包装"},
+  {n:"土耳其",f:"🇹🇷",share:"5%",style:"印花方巾、丝巾、冬季厚款",color:"印花、复古色",price:"$1.2-3.0",moq:"300-1000",buyer:"品牌商、批发商",lang:"土耳其语",ship:"海运 30 天",tip:"本土产能强，要拼设计和面料"},
+  {n:"尼日利亚 / 西非",f:"🇳🇬",share:"7%",style:"大尺寸、亮色、蕾丝",color:"亮色、金色、宝蓝",price:"$0.5-1.0",moq:"1000+",buyer:"批发商",lang:"英语 / 豪萨语",ship:"海运 40 天",tip:"付款风险高，坚持信保或全款"},
+  {n:"英国 / 欧美",f:"🇬🇧",share:"11%",style:"jersey、modal、运动头巾",color:"基础色、中性色",price:"$1.5-3.5",moq:"50-300",buyer:"独立站卖家、小品牌",lang:"英语 / 法语",ship:"空运 7 天",tip:"小单多、利润高，看重环保认证"}
+ ],
+ rfq:[["沙特","500 pcs 缎面头巾 + 礼盒","今天","高","未报价","r"],["英国","200 pcs sport hijab 定制 logo","今天","高","已报价","g"],["印尼","3000 pcs 方巾印花","昨天","中","未报价","r"],["马来西亚","样品 10 色 modal","昨天","高","待寄样","y"],["阿联酋","1000 pcs 雪纺 48 色混","2 天前","中","已报价","g"],["尼日利亚","5000 pcs 低价雪纺","3 天前","低","待评估","gr"]],
+ customers:[["Al Noor Trading","沙特","A","每 45 天","38 天前","雪纺/缎面","即将补货","y"],["Hijab House Ltd","英国","A","每 60 天","72 天前","jersey/sport","超期未下单","r"],["Toko Muslimah","印尼","B","每 30 天","12 天前","方巾印花","正常","g"],["Modest Wear MY","马来西亚","B","每 50 天","96 天前","modal","沉睡唤醒","r"],["Dubai Scarf LLC","阿联酋","C","样品客户","20 天前","样品 8 色","样品转大货跟进","b"],["Lagos Fashion","尼日利亚","C","样品客户","31 天前","雪纺","样品转大货跟进","b"]],
+ stock:{fab:["雪纺","Jersey","莫代尔","褶皱","缎面"],cols:[["#000000","黑"],["#f5f0e6","象牙白"],["#c8ad8d","裸色"],["#8b6f5a","摩卡"],["#9caf88","鼠尾草"],["#1f3a5f","藏青"]],
+  m:[[4200,3100,1800,900,640,2200],[2600,800,1200,300,0,900],[900,600,0,450,200,380],[1200,300,520,0,0,150],[700,880,160,90,300,420]],safe:500},
+ production:[["PO-2611-08","Al Noor Trading","缎面 3000 pcs",5,"2026-12-18","正常"],["PO-2611-12","Hijab House Ltd","Sport 1200 pcs",3,"2026-12-12","延期风险"],["PO-2612-01","Toko Muslimah","方巾印花 5000 pcs",2,"2026-12-30","正常"],["PO-2612-03","Dubai Scarf LLC","样品 8 色",6,"2026-12-09","即将出货"]],
+ capacity:{total:60000,used:43800},
+ ads:[["chiffon hijab","$126","1,840","14","$9.0","加价抢位","g"],["jersey hijab","$84","920","8","$10.5","维持","b"],["printed hijab","$86","210","0","—","暂停","r"],["prayer dress","$62","480","5","$12.4","斋月前加投","y"],["sport hijab","$38","520","9","$4.2","加预算","g"],["hijab wholesale","$140","2,100","6","$23.3","降出价","r"]],
+ risks:[["知识产权","印花款「Floral LV pattern」疑似品牌元素","高","r"],["纠纷退款","订单 2611**89 色差纠纷（Peri）","中","y"],["拒付","尼日利亚订单拒付申诉进行中","高","r"],["违规扣分","本月 0 分","低","g"],["文化禁忌","模特图露颈 2 张待替换","中","y"]],
+ scripts:[
+  ["首次询盘回复（英语）","Hi {name}, thanks for your interest in our hijabs! We are a factory in Shaoxing with our office in Yiwu. This style comes in 48 colors, MOQ 100 pcs (mixed colors OK). Could you tell me your target quantity and market? I'll send you the best price and our color chart right away."],
+  ["小单测款承接","Dear friend, we totally understand you want to test the market first. We can accept 10 pcs per color for a trial order, and the price will be refunded as a discount on your next bulk order."],
+  ["斋月备货提醒（老客）","Ramadan Kareem in advance! Ramadan 2027 starts around Feb 8. To make sure your goods arrive on time, we suggest confirming bulk orders before Dec 20. Our new Eid satin collection is ready, shall I send the catalog?"],
+  ["沉睡客户唤醒","Hi {name}, long time no see! We have launched 20 new colors in modal and crinkle hijabs that are selling very well in your market. Would you like free swatches?"],
+  ["催付（信保草稿）","Hi {name}, your order draft is ready. Once payment is completed today, we can arrange production immediately and ship within 15 days before the festival peak."],
+  ["阿拉伯语问候","السلام عليكم، شكراً لاهتمامكم بمنتجاتنا. نحن مصنع حجاب ونقدم أكثر من ٤٨ لوناً. كم الكمية المطلوبة؟"]
+ ],
+ faq:[["面料透不透？","雪纺 2 层不透，单层浅色微透，建议搭配内帽"],["能否混色？","100 件起订，每色最少 10 件可混"],["能否定制 logo？","可定制吊牌/洗标/包装袋，500 件起"],["交期多久？","现货 3~5 天，定染 15~20 天"],["会不会缩水？","jersey 缩水率 ≤3%，雪纺不缩"]]
+};
+
+/* ================== 导航与渲染 ================== */
+const MODS=[
+ {g:"运营核心（原 4 大板块）"},
+ {id:"dash",ix:"0",n:"今日驾驶舱",s:"必办清单 · 红灯预警 · 节庆倒计时",nw:1},
+ {id:"m1",ix:"1",n:"经营大盘与买家",s:"营收走势 · 渠道流量 · 转化漏斗"},
+ {id:"m2",ix:"2",n:"竞店对标与搜索排位",s:"Top10 词排位 · 竞店深度对标"},
+ {id:"m3",ix:"3",n:"商品分层与动作清单",s:"5 大通道升优 · 核心动作清单"},
+ {id:"m4",ix:"4",n:"业务员与会话质检",s:"全员服务力排名 · 逐字 SOP 改写"},
+ {g:"头巾行业专属"},
+ {id:"m5",ix:"5",n:"节庆与季节日历",s:"斋月/开斋节 · 备货倒推",nw:1},
+ {id:"m6",ix:"6",n:"品类与流行趋势雷达",s:"面料 · 颜色 · 飙升词 · 蓝海",nw:1},
+ {id:"m7",ix:"7",n:"国家市场画像",s:"偏好 · 价格带 · 物流",nw:1},
+ {id:"m10",ix:"8",n:"色卡库存与生产交期",s:"面料×颜色矩阵 · 排产进度",nw:1},
+ {g:"客户与商机"},
+ {id:"m8",ix:"9",n:"询盘 / RFQ 商机池",s:"商机评分 · 报价进度",nw:1},
+ {id:"m9",ix:"10",n:"客户分层与复购",s:"补货提醒 · 沉睡唤醒 · 样品转化",nw:1},
+ {g:"利润与风控"},
+ {id:"m11",ix:"11",n:"报价与利润计算器",s:"FOB/CIF · 阶梯价 · 毛利",nw:1},
+ {id:"m12",ix:"12",n:"广告 P4P 投产",s:"花费 · 询盘成本 · 调价建议",nw:1},
+ {id:"m13",ix:"13",n:"合规风险与售后",s:"侵权 · 纠纷 · 拒付 · 文化禁忌",nw:1},
+ {id:"m14",ix:"14",n:"素材与多语言话术库",s:"话术模板 · FAQ · 一键复制",nw:1}
+];
+let cur="dash",store=0,period=0,kwSel=0,chSel=0,custF="全部";
+const $=s=>document.querySelector(s);
+const days=d=>Math.ceil((new Date(d)-new Date())/864e5);
+const fmtD=dt=>{const x=new Date(dt);return (x.getMonth()+1)+"月"+x.getDate()+"日"};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
+function nav(){$("#nav").innerHTML=MODS.map(m=>m.g?`<h6>${m.g}</h6>`:`<div class="ni ${m.id==cur?"on":""}" onclick="go('${m.id}')"><span class="ix">${m.ix}</span><div><b>${m.n}${m.nw?'<span class="new">新</span>':""}</b><small>${m.s}</small></div></div>`).join("")}
+function go(id){cur=id;nav();render();window.scrollTo(0,0)}
+function head(t,p){return `<div class="ptitle"><div><h1>${t}</h1><p>${p}</p></div><button class="btn g" onclick="toast('已重新拉取（接入数据后生效）')">⟳ 重新拉取数据</button></div>`}
+function filters(withPeriod=true){
+ return `<div class="row"><label>监测店铺:</label><div class="pills">${D.stores.map((s,i)=>`<span class="pill ${i==store?"on":""}" onclick="store=${i};render()">${s}</span>`).join("")}</div></div>`+
+ (withPeriod?`<div class="row"><label>经营周期:</label><div class="seg">${["昨日","近 7 天","近 30 天","90 天大盘"].map((s,i)=>`<span class="${i==period?"on":""}" onclick="period=${i};render()">${s}</span>`).join("")}</div></div>`:"")
+}
+const demo=`<div class="demo">ℹ️ 当前为示例数据，用于展示版面。可点击左下角「导出模板」获取数据结构，填入真实数据后用「导入数据」替换；或让 Accio 通过国际站生意助手 / OKKI CRM 自动拉取后更新。</div>`;
+function nextFest(){const f=D.festivals.filter(x=>days(x.d)>0).sort((a,b)=>new Date(a.d)-new Date(b.d));return f[0]}
+function todoBar(){const f=nextFest();const cut=f?days(addD(f.d,-60)):0;
+ return `<div class="todo"><b>⚠ 今日必办清单</b>${D.todo.map(t=>`<span class="ti ${t[0]}"><em>${t[1]}</em>${t[2].replace("{d}",Math.max(cut,0))} ↗</span>`).join("")}</div>`}
+function kpiCard(k){const dc=String(k.d||"");const cls=dc.startsWith("+")?"up":dc.startsWith("-")?"dn":"mut";
+ return `<div class="card kpi ${k.c||""}"><div class="t">${k.t}</div><div class="v">${k.v}</div><div class="s">${k.s} ${k.d?`<span class="${cls}" style="margin-left:6px">${k.d}</span>`:""}</div><div class="f">${k.f}</div></div>`}
+
+const V={};
+V.dash=()=>{const f=nextFest();const low=[];D.stock.m.forEach((r,i)=>r.forEach((v,j)=>{if(v<D.stock.safe)low.push(D.stock.fab[i]+"·"+D.stock.cols[j][1]+" "+v)}));
+ const drop=D.keywords.filter(k=>k.r>10);const late=D.production.filter(p=>p[5]!="正常");const wake=D.customers.filter(c=>c[7]!="g");
+ return head("今日驾驶舱","打开就知道今天先做什么 · "+new Date().toLocaleDateString("zh-CN"))+demo+todoBar()+
+ `<div class="g4">${D.kpi.slice(0,4).map(kpiCard).join("")}</div>
+ <div class="split"><div class="card"><div class="ch"><h3>🚨 红灯预警中心</h3><span class="chip">自动汇总各模块</span></div><div class="lst">
+  <div><div class="hd">🔍 关键词掉出前 10 <span class="tag t-r">${drop.length} 个</span></div><div class="im">${drop.map(k=>k.k+"（第 "+k.r+" 名）").join("、")}</div><div class="fx">⚡ 去「竞店对标」查看丢分原因与本周动作</div></div>
+  <div><div class="hd">🎨 色卡库存低于安全线 ${D.stock.safe} <span class="tag t-r">${low.length} 个</span></div><div class="im">${low.slice(0,8).join("、")}${low.length>8?" …":""}</div><div class="fx">⚡ 节前补染优先级：黑、象牙白、裸色</div></div>
+  <div><div class="hd">🏭 生产交期风险 <span class="tag t-y">${late.length} 单</span></div><div class="im">${late.map(p=>p[0]+" "+p[1]+"（"+p[5]+"，交期 "+p[4]+"）").join("；")}</div></div>
+  <div><div class="hd">👥 待跟进老客 <span class="tag t-y">${wake.length} 个</span></div><div class="im">${wake.map(c=>c[0]+"·"+c[6]).join("、")}</div></div>
+ </div></div>
+ <div><div class="card" style="margin-bottom:16px"><div class="ch"><h3>🌙 节庆倒计时</h3><span class="chip">日期为预估</span></div>
+  ${f?`<div style="font-weight:700;font-size:16px">${f.n}</div><div class="mut">预计 ${f.d}</div><div style="display:flex;gap:18px;margin:12px 0"><div><div class="cd">${days(f.d)}</div><div class="mut">距节日 / 天</div></div><div><div class="cd" style="color:#dc2626">${days(addD(f.d,-60))}</div><div class="mut">距大货截单 / 天</div></div><div><div class="cd" style="color:#d97706">${days(addD(f.d,-45))}</div><div class="mut">距最晚海运 / 天</div></div></div><div class="mut">热销：${f.hot}</div>`:""}
+ </div><div class="card"><div class="ch"><h3>📊 核心数字</h3></div><table class="tb">${D.kpi.slice(4).map(k=>`<tr><td>${k.t}</td><td style="text-align:right;font-weight:700">${k.v}</td></tr>`).join("")}</table></div></div></div>`};
+
+V.m1=()=>head("经营大盘与买家","营收走势 · 渠道流量 · 转化漏斗")+filters()+demo+todoBar()+
+ `<div class="g4">${D.kpi.map(kpiCard).join("")}</div>
+ <div class="split"><div class="card"><div class="ch"><h3>◔ 7 大流量渠道来源与转化归因 (T-2)</h3><span class="chip">谁在带人 · 谁在漏人</span></div><div class="tbw"><table class="tb"><tr><th>流量渠道</th><th>访客数</th><th>占比</th><th>转化商机</th><th>转化率</th><th>渠道属性</th></tr>
+ ${D.channels.map(c=>`<tr><td>${c[0]}</td><td>${c[1]} 人</td><td>${c[2]}%</td><td><b>${c[3]} 个</b></td><td><b>${c[4]}%</b></td><td><span class="tag t-${c[6]}">${c[5]}</span></td></tr>`).join("")}</table></div></div>
+ <div><div class="card" style="margin-bottom:16px"><div class="ch"><h3>☰ 买家三层穿透模型</h3><span class="chip">访客 → 商机 → 订单</span></div>
+ ${D.funnel.map((f,i)=>`<div style="border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-weight:700"><span>${f[0]}</span><span>${f[1]} ${i?"个":"人"}</span></div><div class="bar" style="margin:8px 0"><i style="width:${f[1]/D.funnel[0][1]*100}%;background:${f[3]}"></i></div><div class="mut">${f[2]}</div></div>`).join("")}</div>
+ <div class="card"><div class="ch"><h3>🌍 访客国家分布</h3></div>${D.countries.map(c=>`<div style="display:grid;grid-template-columns:90px 1fr 50px;gap:8px;align-items:center;margin-bottom:8px;font-size:13px"><span>${c[0]}</span><div class="bar"><i style="width:${c[1]*4}%;background:#16a34a"></i></div><b style="text-align:right">${c[1]}%</b></div>`).join("")}</div></div></div>`;
+
+V.m2=()=>{const k=D.keywords[kwSel];return head("竞店对标与搜索排位","Top10 词排位 · 竞店深度对标")+filters(false)+demo+
+ `<div class="kw"><div class="card"><div class="ch"><h3>🔍 10 大重点搜索词</h3><span class="chip">点击切换</span></div>${D.keywords.map((x,i)=>`<div class="kwi ${i==kwSel?"on":""}" onclick="kwSel=${i};render()"><div><b>${x.k}</b><small>${x.c}</small></div><span class="rk" style="${x.r>10?"color:#dc2626":""}">第 ${x.r} 名</span></div>`).join("")}</div>
+ <div><div class="card" style="margin-bottom:16px"><div class="ch"><h3>◎ 对标词：“${k.k}” <span class="tag t-g">${k.c}</span></h3><div class="rk" style="padding:6px 14px">前台实时排位：<span class="big">第 ${k.r} 名</span></div></div>
+ <div class="g2" style="margin:0"><div class="box r"><b>⚠ 该词核心丢分点与排位差距：</b>${k.gap}</div><div class="box g"><b>⚡ 本周精准做工与优化指引：</b>${k.fix}</div></div><div class="mut" style="margin-top:10px">本词前排竞品价格带：${k.price}</div></div>
+ <div class="card"><div class="ch"><h3>☰ 前排搜索坑位全景流</h3><span class="chip">我方当前排【第 ${k.r} 名】</span></div><div class="tbw"><table class="tb"><tr><th>坑位</th><th>排位属性</th><th>所属店铺 / 供应商</th><th>展示商品标题</th><th>前台参考价</th><th>起订量</th><th>竞争性质</th></tr>
+ ${D.rivals.map(r=>`<tr style="${r[1].includes("顶展")?"background:#fffbeb":""}"><td><span class="tag t-y">${r[0]}</span></td><td>${r[1]}</td><td style="color:#1d4ed8;text-decoration:underline;font-weight:600">${r[2]}</td><td><b>${r[3]}</b></td><td style="font-family:monospace;font-weight:700">${r[4]}</td><td>${r[5]}</td><td><span class="tag t-${r[7]}">${r[6]}</span></td></tr>`).join("")}</table></div></div></div></div>`};
+
+V.m3=()=>{const cols={g:["#f0fdf4","#86efac","#15803d"],b:["#eff6ff","#93c5fd","#1d4ed8"],y:["#fffbeb","#fcd34d","#b45309"],r:["#fef2f2","#fca5a5","#b91c1c"],p:["#f5f3ff","#c4b5fd","#6d28d9"]};const c=D.channelsProd[chSel];
+ const tips=["进入 MA 后台上传「OEKO-TEX 100」证书或开通「TA Plus 无忧退货」，满足条件的潜力品可直接升为优品","核对类目与属性（面料、尺寸、适用人群），类目放错会直接影响搜索匹配","新增 10 件测款价、支持混色，降低小 B 买家下单门槛","零询盘的推广立即暂停，单询盘成本过高的降低出价","转化率高于同行的款放进橱窗并加推，集中资源打爆"];
+ return head("商品分层与动作清单","数据参谋 5 大精准升优冲爆通道")+filters(false)+demo+
+ `<div class="chs">${D.channelsProd.map((x,i)=>{const cc=cols[x.c];return `<div class="chn" style="border-color:${i==chSel?cc[2]:cc[1]};background:${cc[0]};color:${cc[2]}" onclick="chSel=${i};render()">${"①②③④⑤"[i]} ${x.n}<em style="background:#fff">${x.items.length} 款</em></div>`}).join("")}</div>
+ <div class="card"><div class="ch"><h3>${"①②③④⑤"[chSel]} ${c.n}</h3></div><div class="hint">⚡ <b>建议动作：</b>${tips[chSel]}</div><div class="tbw"><table class="tb"><tr><th>商品 ID</th><th>商品名称</th><th>价格区间 / MOQ</th><th>近 30 天数据</th><th>P4P 状态</th><th>诊断现状</th><th>精准优化动作建议</th></tr>
+ ${c.items.map(r=>`<tr><td style="font-family:monospace;color:#6b7280">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td><td><span class="tag ${r[4]=="在投"?"t-g":"t-gr"}">${r[4]}</span></td><td>${r[5]}</td><td><b>${r[6]}</b></td></tr>`).join("")}</table></div></div>`};
+
+V.m4=()=>{const T=D.team;const tot=T.tiers.reduce((a,b)=>a+b[1],0);return head("业务员与会话质检","全员服务力排名 · 逐字 SOP 改写")+filters()+demo+
+ `<div class="g4">${T.kpi.map(k=>`<div class="card kpi ${k[4]}"><div class="t">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div><div class="f">${k[3]}</div></div>`).join("")}</div>
+ <div class="split"><div class="card"><div class="ch"><h3>👥 业务员人效梯队分布</h3><span class="chip">全员 ${tot} 人梯队透视</span></div>
+ ${T.tiers.map(t=>`<div style="border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fafafa"><div style="display:flex;justify-content:space-between;font-weight:700"><span>${t[0]}</span><span>${t[1]} 人 (${(t[1]/tot*100).toFixed(1)}%)</span></div><div class="bar" style="margin:8px 0"><i style="width:${t[1]/tot*100}%;background:${t[2]}"></i></div><div class="mut">代表成员：${t[3].map(n=>`<span class="tag t-gr" style="margin:2px">${n}</span>`).join("")}</div></div>`).join("")}</div>
+ <div class="card"><div class="ch"><h3>🛡 全员质检三大失分根因</h3><span class="chip">逐条闭环</span></div><div class="lst">${T.loss.map((l,i)=>`<div><div class="hd"><span>${i+1}. ${l[0]}</span><span class="tag t-${l[2]}">占比 ${l[1]}</span></div><div class="im">⚠ 影响：${l[3]}</div><div class="fx">⚡ 改进抓手：${l[4]}</div></div>`).join("")}</div></div></div>
+ <div class="card"><div class="ch"><h3>🏆 全员服务力排名</h3><span class="chip">可与月度绩效联动</span></div><table class="tb"><tr><th>排名</th><th>业务员</th><th>小组</th><th>质检分</th><th>5 分钟回复率</th><th>平均首响</th><th>接待商机</th><th>本月回款</th></tr>
+ ${T.rank.map((r,i)=>`<tr><td><b>${i+1}</b></td><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="tag ${r[2]>=85?"t-g":r[2]>=70?"t-b":"t-y"}">${r[2]}</span></td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td><b>${r[6]}</b></td></tr>`).join("")}</table></div>`};
+
+V.m5=()=>head("节庆与季节日历","伊斯兰节日按伊斯兰历每年提前约 10~11 天，日期为预估，需每年核对")+demo+
+ `<div class="hint">📌 B2B 买家通常提前 2~4 个月下单。倒推规则：<b>节前 120 天上新</b> → <b>90 天打样确认</b> → <b>60 天大货截单</b> → <b>45 天最晚海运发货</b>（中东/东南亚海运 10~30 天）</div>
+ ${D.festivals.map(f=>{const dd=days(f.d);const nodes=[["上新",-120],["打样确认",-90],["大货截单",-60],["最晚海运",-45]];
+ return `<div class="fest" style="${dd<0?"opacity:.55":""}"><div class="fh"><div><b style="font-size:16px">${f.n}</b> <span class="mut">预计 ${f.d}</span></div><div style="text-align:right"><span class="cd" style="${dd<60?"color:#dc2626":""}">${dd>0?dd+" 天":"已过"}</span></div></div>
+ <div class="tl">${nodes.map(n=>{const nd=addD(f.d,n[1]);const r=days(nd);const cls=r<0?"past":r<=14?"hot":r<=45?"near":"fut";return `<div class="nd ${cls}"><b>${n[0]}</b>${fmtD(nd)} · ${r<0?"已过":"剩 "+r+" 天"}</div>`}).join("")}</div>
+ <div class="mut" style="margin-top:10px">🔥 热销：${f.hot} ｜ 💡 ${f.note}</div></div>`}).join("")}`;
+
+V.m6=()=>{const T=D.trends;return head("品类与流行趋势雷达","面料 · 款式 · 颜色 · 关键词 · 蓝海机会")+demo+
+ `<div class="g2"><div class="card"><div class="ch"><h3>🧵 细分品类销售占比与增速</h3><span class="chip">近 90 天</span></div>${T.cats.map(c=>`<div style="display:grid;grid-template-columns:150px 1fr 40px 54px;gap:10px;align-items:center;margin-bottom:9px;font-size:13px"><span>${c[0]}</span><div class="bar"><i style="width:${c[1]*3}%;background:#16a34a"></i></div><b>${c[1]}%</b><span class="${c[2][0]=="+"?"up":"dn"}">${c[2]}</span></div>`).join("")}</div>
+ <div class="card"><div class="ch"><h3>🎨 本季热卖色 Top 8</h3><span class="chip">按订单件数</span></div><div class="sw">${T.colors.map(c=>`<div><i style="background:${c[0]}"></i><p><b>${c[1]}</b><br><span class="mut">占比 ${c[2]}%</span></p></div>`).join("")}</div></div></div>
+ <div class="g2"><div class="card"><div class="ch"><h3>📈 搜索词飙升榜</h3><span class="chip">环比上月</span></div><table class="tb"><tr><th>关键词</th><th>热度变化</th><th>状态</th></tr>${T.words.map(w=>`<tr><td><b>${w[0]}</b></td><td class="${w[1][0]=="+"?"up":"dn"}">${w[1]}</td><td><span class="tag ${w[2]=="下降"?"t-r":w[2]=="季节"?"t-y":"t-g"}">${w[2]}</span></td></tr>`).join("")}</table></div>
+ <div class="card"><div class="ch"><h3>💎 蓝海机会</h3><span class="chip">需求涨 · 竞争少</span></div><div class="lst">${T.blue.map(b=>`<div><div class="hd"><span>${b[0]}</span><span class="tag ${b[2]=="高"?"t-g":"t-b"}">机会 ${b[2]}</span></div><div class="im">${b[1]}</div></div>`).join("")}</div></div></div>`};
+
+V.m7=()=>head("国家市场画像","不同国家偏好差异大，报价和推款要分开打")+demo+
+ `<div class="g3">${D.markets.map(m=>`<div class="cc"><h4><span>${m.f} ${m.n}</span><span class="tag t-g">询盘占比 ${m.share}</span></h4><dl><dt>主流款式</dt><dd>${m.style}</dd><dt>偏好颜色</dt><dd>${m.color}</dd><dt>价格带</dt><dd><b>${m.price}</b></dd><dt>常见 MOQ</dt><dd>${m.moq} pcs</dd><dt>买家类型</dt><dd>${m.buyer}</dd><dt>沟通语言</dt><dd>${m.lang}</dd><dt>物流时效</dt><dd>${m.ship}</dd></dl><div class="fx" style="background:var(--gl);color:#15803d;border-radius:8px;padding:8px 10px;margin-top:10px;font-size:13px">💡 ${m.tip}</div></div>`).join("")}</div>`;
+
+V.m10=()=>{const S=D.stock;const c=D.capacity;const st=["坯布","染色","裁剪","包边","包装","质检","出货"];
+ return head("色卡库存与生产交期","面料 × 颜色现货矩阵 · 在产订单进度 · 工厂产能")+demo+
+ `<div class="g3"><div class="card kpi"><div class="t">现货总件数</div><div class="v">${S.m.flat().reduce((a,b)=>a+b,0).toLocaleString()}</div><div class="s">${S.fab.length} 种面料 × ${S.cols.length} 个色</div></div>
+ <div class="card kpi r"><div class="t">低于安全库存（${S.safe} 件）</div><div class="v">${S.m.flat().filter(v=>v<S.safe).length} 个色号</div><div class="s">节前需补染</div></div>
+ <div class="card kpi"><div class="t">绍兴工厂本月产能</div><div class="v">${Math.round(c.used/c.total*100)}%</div><div class="s">已排 ${c.used.toLocaleString()} / ${c.total.toLocaleString()} 件，剩余 ${(c.total-c.used).toLocaleString()} 件</div></div></div>
+ <div class="card" style="margin-bottom:16px"><div class="ch"><h3>🎨 现货库存矩阵（件）</h3><span class="chip">红色 = 低于安全线</span></div><div class="tbw"><table class="tb mx"><tr><th style="text-align:left">面料 \\ 颜色</th>${S.cols.map(x=>`<th><span class="dot" style="background:${x[0]}"></span> ${x[1]}</th>`).join("")}</tr>
+ ${S.m.map((r,i)=>`<tr><td>${S.fab[i]}</td>${r.map(v=>`<td class="${v==0?"zr":v<S.safe?"lo":""}">${v==0?"需定染":v.toLocaleString()}</td>`).join("")}</tr>`).join("")}</table></div></div>
+ <div class="card"><div class="ch"><h3>🏭 在产订单进度</h3><span class="chip">${st.join(" → ")}</span></div><table class="tb"><tr><th>订单号</th><th>客户</th><th>产品</th><th style="width:30%">进度</th><th>交期</th><th>剩余</th><th>状态</th></tr>
+ ${D.production.map(p=>{const r=days(p[4]);return `<tr><td style="font-family:monospace">${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td><div class="steps">${st.map((s,i)=>`<i class="${i<p[3]?"d":i==p[3]?"c":""}" title="${s}"></i>`).join("")}</div><span class="mut">当前：${st[Math.min(p[3],6)]}</span></td><td>${p[4]}</td><td class="${r<=7?"dn":""}">${r} 天</td><td><span class="tag ${p[5]=="正常"?"t-g":p[5]=="延期风险"?"t-r":"t-b"}">${p[5]}</span></td></tr>`}).join("")}</table></div>`};
+
+V.m8=()=>head("询盘 / RFQ 商机池","按意向度排序，未报价的优先处理")+filters()+demo+
+ `<div class="g4"><div class="card kpi"><div class="t">新增商机</div><div class="v">${D.rfq.length}</div></div><div class="card kpi r"><div class="t">未报价</div><div class="v">${D.rfq.filter(r=>r[4]=="未报价").length}</div></div><div class="card kpi y"><div class="t">待寄样</div><div class="v">${D.rfq.filter(r=>r[4]=="待寄样").length}</div></div><div class="card kpi g"><div class="t">高意向</div><div class="v">${D.rfq.filter(r=>r[3]=="高").length}</div></div></div>
+ <div class="split"><div class="card"><div class="ch"><h3>📥 商机列表</h3></div><table class="tb"><tr><th>国家</th><th>需求</th><th>时间</th><th>意向</th><th>状态</th></tr>${D.rfq.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td><span class="tag ${r[3]=="高"?"t-g":r[3]=="中"?"t-b":"t-gr"}">${r[3]}</span></td><td><span class="tag t-${r[5]}">${r[4]}</span></td></tr>`).join("")}</table></div>
+ <div class="card"><div class="ch"><h3>🔻 商机转化漏斗</h3><span class="chip">近 30 天</span></div>${[["询盘/RFQ",89],["已报价",61],["索样",21],["样品成交",12],["大货下单",7]].map((f,i,a)=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:13.5px"><b>${f[0]}</b><span>${f[1]} ${i?`<span class="mut">(${(f[1]/a[i-1][1]*100).toFixed(0)}%)</span>`:""}</span></div><div class="bar" style="height:12px"><i style="width:${f[1]/a[0][1]*100}%;background:#2563eb"></i></div></div>`).join("")}<div class="mut">商机评分建议：买家等级 + 明确数量/规格 + 索样/问交期 = 高意向</div></div></div>`;
+
+V.m9=()=>{const fl=["全部","A","B","C"];const list=D.customers.filter(c=>custF=="全部"||c[2]==custF);
+ return head("客户分层与复购","根据历史下单间隔，提醒该补货的客户")+demo+
+ `<div class="g4">${[["A 类大客户","A","g"],["B 类稳定复购","B","b"],["C 类样品客户","C","y"],["需跟进","!","r"]].map(x=>`<div class="card kpi ${x[2]=="r"?"r":""}"><div class="t">${x[0]}</div><div class="v">${x[1]=="!"?D.customers.filter(c=>c[7]!="g").length:D.customers.filter(c=>c[2]==x[1]).length}</div></div>`).join("")}</div>
+ <div class="card"><div class="ch"><h3>👤 客户档案与复购提醒</h3><div class="seg">${fl.map(f=>`<span class="${f==custF?"on":""}" onclick="custF='${f}';render()">${f=="全部"?f:f+" 类"}</span>`).join("")}</div></div>
+ <table class="tb"><tr><th>客户</th><th>国家</th><th>等级</th><th>下单周期</th><th>上次下单</th><th>常买</th><th>提醒</th></tr>${list.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td><span class="tag ${c[2]=="A"?"t-g":c[2]=="B"?"t-b":"t-y"}">${c[2]}</span></td><td>${c[3]}</td><td>${c[4]}</td><td>${c[5]}</td><td><span class="tag t-${c[7]}">${c[6]}</span></td></tr>`).join("")}</table>
+ <div class="mut" style="margin-top:10px">💡 样品客户的“样品转大货率”“样品客户复购率”可直接对接月度绩效口径（前两个月样品客户在当月的下单情况）。</div></div>`};
+
+V.m11=()=>head("报价与利润计算器","输入成本，自动生成阶梯报价和毛利")+
+ `<div class="split"><div class="card"><div class="ch"><h3>🧮 成本输入</h3><span class="chip">单件 · 人民币</span></div><div class="form" id="calc">
+ ${[["fab","面料成本 ¥",3.2],["work","加工费 ¥",0.8],["pack","包装 ¥",0.3],["ship","单件海运分摊 ¥",0.5],["rate","汇率 USD/CNY",7.1],["fee","平台/收款费率 %",3],["margin","目标毛利率 %",25],["ins","CIF 保险费率 %",0.3]].map(f=>`<div><label>${f[1]}</label><input id="c_${f[0]}" type="number" step="0.01" value="${f[2]}" oninput="calc()"></div>`).join("")}</div></div>
+ <div class="card"><div class="ch"><h3>💰 报价结果</h3></div><div id="calcOut"></div></div></div>
+ <div class="card"><div class="ch"><h3>📊 阶梯价自动生成</h3><span class="chip">量越大，毛利率递减</span></div><div id="tier"></div></div>`;
+function calc(){const g=k=>+document.getElementById("c_"+k).value||0;const cost=g("fab")+g("work")+g("pack");const fee=g("fee")/100,m=g("margin")/100,r=g("rate")||7;
+ const fob=cost/(1-m-fee)/r;const cif=(cost+g("ship"))/(1-m-fee-g("ins")/100)/r;
+ $("#calcOut").innerHTML=`<div class="g2" style="margin:0"><div class="card kpi g"><div class="t">FOB 单价</div><div class="v">$${fob.toFixed(2)}</div><div class="s">成本 ¥${cost.toFixed(2)}</div></div><div class="card kpi"><div class="t">CIF 单价</div><div class="v">$${cif.toFixed(2)}</div><div class="s">含海运和保险</div></div></div><div class="mut" style="margin-top:12px">每件毛利约 ¥${(fob*r*m).toFixed(2)}；DDP 需另加目的国关税和清关费用。</div>`;
+ const tiers=[[100,0],[500,-3],[1000,-6],[5000,-9]];
+ $("#tier").innerHTML=`<table class="tb"><tr><th>数量</th><th>毛利率</th><th>FOB 单价</th><th>订单总额</th><th>订单毛利</th></tr>${tiers.map(t=>{const mm=Math.max(m+t[1]/100,0.05);const p=cost/(1-mm-fee)/r;return `<tr><td><b>${t[0]}+ pcs</b></td><td>${(mm*100).toFixed(0)}%</td><td><b>$${p.toFixed(2)}</b></td><td>$${(p*t[0]).toLocaleString(undefined,{maximumFractionDigits:0})}</td><td class="up">¥${(p*r*mm*t[0]).toLocaleString(undefined,{maximumFractionDigits:0})}</td></tr>`}).join("")}</table>`}
+
+V.m12=()=>head("广告 P4P 投产","哪些词该加价、哪些该停")+filters()+demo+
+ `<div class="g4"><div class="card kpi"><div class="t">本期花费</div><div class="v">$536</div></div><div class="card kpi"><div class="t">点击</div><div class="v">6,070</div></div><div class="card kpi g"><div class="t">广告询盘</div><div class="v">42</div></div><div class="card kpi y"><div class="t">平均询盘成本</div><div class="v">$12.8</div></div></div>
+ <div class="card"><div class="ch"><h3>🎯 关键词投产排行</h3><span class="chip">与「竞店对标」自然排名联动</span></div><table class="tb"><tr><th>关键词</th><th>花费</th><th>点击</th><th>询盘</th><th>询盘成本</th><th>自然排名</th><th>建议</th></tr>
+ ${D.ads.map(a=>{const k=D.keywords.find(x=>x.k==a[0]);return `<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td><td>${a[4]}</td><td>${k?"第 "+k.r+" 名":"—"}</td><td><span class="tag t-${a[6]}">${a[5]}</span></td></tr>`}).join("")}</table><div class="mut" style="margin-top:10px">💡 自然排名已进前 5 的词可适当降低广告出价，把预算转到排名靠后的高转化词。</div></div>`;
+
+V.m13=()=>head("合规风险与售后","侵权、纠纷、拒付、文化禁忌一屏看")+demo+
+ `<div class="split"><div class="card"><div class="ch"><h3>🛡 风险清单</h3></div><table class="tb"><tr><th>类型</th><th>事项</th><th>等级</th></tr>${D.risks.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><span class="tag t-${r[3]}">${r[2]}</span></td></tr>`).join("")}</table>
+ <div class="mut" style="margin-top:10px">退款售后口径与绩效一致：排除“案件撤销”“无忧退货”“极速退款”。</div></div>
+ <div class="card"><div class="ch"><h3>☪ 头巾行业文化与合规自检</h3></div><ul class="chk">
+ <li>模特图着装保守，不露颈、不露手臂，避免紧身</li><li>印花不使用人物、动物面孔、宗教敏感图案</li><li>阿拉伯文印花需核对含义，避免经文印在易踩踏/贴身产品上</li><li>不使用知名品牌 logo、格纹和卡通形象（如 LV、Burberry、迪士尼）</li><li>面料成分标签、原产地标签齐全</li><li>尼日利亚等高风险市场坚持信保或全款</li><li>斋月期间沟通避开白天推销电话，问候用 Ramadan Kareem</li></ul></div></div>`;
+
+V.m14=()=>head("素材与多语言话术库","点击「复制」直接粘贴给客户")+
+ `<div class="split"><div class="card"><div class="ch"><h3>💬 话术模板</h3><span class="chip">{name} 替换为客户名</span></div>${D.scripts.map((s,i)=>`<div class="tpl"><b>${s[0]}</b><p>${s[1]}</p><button class="btn" onclick="cp(${i})">复制</button></div>`).join("")}</div>
+ <div><div class="card" style="margin-bottom:16px"><div class="ch"><h3>❓ 常见问题标准答案</h3></div><table class="tb">${D.faq.map(f=>`<tr><td><b>${f[0]}</b></td><td>${f[1]}</td></tr>`).join("")}</table></div>
+ <div class="card"><div class="ch"><h3>🖼 素材库归档建议</h3></div><ul class="chk"><li>主图：48 色色卡拼图 / 平铺 / 垂坠动态</li><li>模特图：中东风、东南亚风、欧美简约风各一套</li><li>细节图：面料纹理、包边、透光测试</li><li>视频：3 秒佩戴、弹力测试、工厂实拍</li><li>节庆：斋月、开斋节礼盒场景图</li></ul></div></div></div>`;
+function cp(i){navigator.clipboard.writeText(D.scripts[i][1]).then(()=>toast("已复制到剪贴板"))}
+
+function render(){$("#view").innerHTML=V[cur]();if(cur=="m11")calc()}
+function exportData(){const b=new Blob([JSON.stringify(D,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="workbench-data.json";a.click();toast("已导出数据模板")}
+function importData(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{D=Object.assign(D,JSON.parse(r.result));localStorage.setItem("hijabWB",JSON.stringify(D));render();toast("数据已导入")}catch(e){toast("文件格式错误")}};r.readAsText(f)}
+try{const s=localStorage.getItem("hijabWB");if(s)D=Object.assign(D,JSON.parse(s))}catch(e){}
+nav();render();
+</script>
+</body>
+</html>
